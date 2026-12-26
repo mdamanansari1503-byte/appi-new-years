@@ -123,16 +123,28 @@ body {
 .flora-br { bottom: -60px; right: -60px; background: radial-gradient(circle, rgba(201, 151, 62, 0.2), transparent 68%); }
 
 .intro-card {
+  position: relative;
   width: 100%;
-  max-width: 360px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(22px);
-  border: 1.5px solid rgba(201, 151, 62, 0.4);
-  border-radius: 36px;
-  padding: 46px 28px 38px;
+  max-width: 356px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 236, 243, 0.94), transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(252, 240, 216, 0.88), transparent 55%),
+    rgba(255, 253, 250, 0.92);
+  backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(201, 151, 62, 0.48);
+  border-radius: 190px 190px 34px 34px;
+  padding: 58px 28px 36px;
   text-align: center;
-  box-shadow: 0 32px 76px rgba(96, 30, 58, 0.18), inset 0 0 0 6px rgba(255, 248, 242, 0.72);
+  box-shadow: 0 34px 80px rgba(96, 30, 58, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   animation: floatCard 4.5s ease-in-out infinite;
+}
+.intro-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(201, 151, 62, 0.4);
+  border-radius: 180px 180px 26px 26px;
+  pointer-events: none;
 }
 
 @keyframes floatCard {
@@ -230,18 +242,95 @@ body {
 .btn-gold-soft { background: linear-gradient(135deg, #fff8eb, #f5dfb0); color: #5e3c10; border: 1.5px solid rgba(201, 151, 62, 0.45); }
 .btn-sm { padding: 9px 18px; font-size: 0.84rem; }
 
-/* ================= HERO SECTION ================= */
-.hero-section { text-align: center; padding: 6px 0 16px; }
+/* ================= ROYAL ARCHED LUXURY HERO SECTION ================= */
+.hero-section {
+  position: relative;
+  text-align: center;
+  padding: 2px 0 18px;
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
-.floral-arch {
+.hero-aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 360px;
+  height: 440px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 35%, rgba(255, 196, 214, 0.55), transparent 62%),
+    radial-gradient(circle at 65% 65%, rgba(246, 218, 162, 0.5), transparent 60%);
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+  animation: auraBreathe 6.5s ease-in-out infinite;
+}
+@keyframes auraBreathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+
+/* Delicate Hanging Gold Star Garlands */
+.hero-garland {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 22px;
+  pointer-events: none;
+  z-index: 1;
+}
+.garland-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: swayDrop 4.5s ease-in-out infinite;
+}
+.garland-drop i {
+  width: 1px;
+  background: linear-gradient(180deg, rgba(201, 151, 62, 0.1), rgba(201, 151, 62, 0.65));
+  display: block;
+}
+.garland-drop b {
+  font-style: normal;
+  color: #c9973e;
+  font-size: 0.78rem;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(242, 213, 155, 0.85);
+}
+.g1 i { height: 42px; } .g1 { animation-delay: 0s; }
+.g2 i { height: 70px; } .g2 { animation-delay: 0.7s; }
+.g3 i { height: 64px; } .g3 { animation-delay: 1.3s; }
+.g4 i { height: 38px; } .g4 { animation-delay: 2s; }
+@keyframes swayDrop {
+  0%, 100% { transform: rotate(-2.4deg); }
+  50% { transform: rotate(2.4deg); }
+}
+
+.hero-arch-wrap {
+  position: relative;
+  z-index: 2;
+  padding-top: 26px;
+}
+
+.floral-crown {
+  position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
   height: auto;
   display: block;
-  margin: 0 auto -22px;
-  position: relative;
-  z-index: 3;
-  animation: gentleSway 5.5s ease-in-out infinite;
+  margin: 0 auto -68px;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(130, 56, 82, 0.14));
+  animation: gentleSway 6s ease-in-out infinite;
 }
 @keyframes gentleSway {
   0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -251,65 +340,169 @@ body {
 .hero-card {
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(18px);
-  border: 1.5px solid rgba(201, 151, 62, 0.34);
-  border-radius: 36px;
-  padding: 40px 22px 30px;
-  box-shadow: var(--shadow-card), inset 0 0 0 6px rgba(255, 250, 246, 0.72);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 240, 245, 0.92), transparent 52%),
+    radial-gradient(circle at 50% 100%, rgba(253, 242, 222, 0.85), transparent 55%),
+    rgba(255, 253, 250, 0.88);
+  backdrop-filter: blur(22px);
+  border: 1.5px solid rgba(201, 151, 62, 0.45);
+  border-radius: 210px 210px 34px 34px;
+  padding: 82px 22px 30px;
+  box-shadow:
+    0 28px 66px rgba(96, 32, 60, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  overflow: hidden;
 }
 
-.hero-title { display: flex; flex-direction: column; align-items: center; margin-bottom: 12px; }
-.ht-script { font-family: var(--font-script); font-size: clamp(2rem, 8vw, 2.7rem); color: var(--rose); line-height: 1.1; }
+/* Delicate Double Gold-Foil Inner Arch */
+.hero-inner-foil {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(201, 151, 62, 0.42);
+  border-radius: 200px 200px 26px 26px;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 4px rgba(255, 252, 247, 0.55);
+}
+
+/* Top Date Crest */
+.hero-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.crest-line {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 151, 62, 0.72), transparent);
+}
+.crest-text {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  color: var(--gold);
+}
+
+.hero-title { display: flex; flex-direction: column; align-items: center; margin-bottom: 6px; }
+.ht-script {
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 8.2vw, 2.75rem);
+  color: var(--rose);
+  line-height: 1.08;
+  text-shadow: 0 2px 14px rgba(217, 76, 118, 0.18);
+}
+.ht-year-wrap {
+  position: relative;
+  display: inline-block;
+  margin: 4px 0 6px;
+}
+.ht-year-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 10% -10%;
+  background: radial-gradient(circle, rgba(242, 213, 155, 0.42), transparent 68%);
+  filter: blur(12px);
+  z-index: -1;
+}
 .ht-year {
   font-family: var(--font-serif);
-  font-size: clamp(4.4rem, 18vw, 6rem);
+  font-size: clamp(4.6rem, 19vw, 6.2rem);
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: 2px;
-  background: linear-gradient(120deg, #b8325f 0%, #c9973e 45%, #d94c76 80%, #9b527e 100%);
-  background-size: 200% 200%;
+  line-height: 0.92;
+  letter-spacing: 3px;
+  background: linear-gradient(125deg, #a62b55 0%, #c9973e 38%, #d94c76 68%, #9c6a1f 100%);
+  background-size: 220% 220%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmerGrad 6s ease infinite;
-  margin: 4px 0 8px;
+  animation: shimmerGrad 6.5s ease infinite;
+  display: block;
 }
 @keyframes shimmerGrad { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-.ht-sub { font-family: var(--font-serif); font-size: clamp(1.3rem, 5vw, 1.65rem); font-weight: 600; color: var(--plum); }
-.name-glow { font-family: var(--font-script); font-size: 1.28em; color: var(--rose); padding: 0 5px; }
+.ht-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 5vw, 1.62rem);
+  font-weight: 600;
+  color: var(--plum);
+  letter-spacing: 0.4px;
+}
+.name-glow { font-family: var(--font-script); font-size: 1.32em; color: var(--rose); padding: 0 5px; }
+
+.gold-swash {
+  width: 170px;
+  height: 16px;
+  display: block;
+  margin: 6px auto 12px;
+}
 
 .hero-copy {
   font-family: var(--font-hand);
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   color: var(--plum-muted);
   margin: 0 auto 22px;
+  letter-spacing: 0.2px;
 }
 
+/* Jewel-Box Frosted Countdown */
 .countdown-card {
-  background: linear-gradient(145deg, rgba(255, 245, 248, 0.95), rgba(253, 244, 227, 0.9));
-  border: 1px solid rgba(201, 151, 62, 0.34);
-  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255, 248, 250, 0.92), rgba(253, 245, 230, 0.92));
+  border: 1px solid rgba(201, 151, 62, 0.36);
+  border-radius: 24px;
   padding: 14px 10px;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 26px rgba(100, 36, 62, 0.08);
 }
-.cd-grid { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.cd-grid { display: flex; align-items: center; justify-content: center; gap: 5px; }
 .cd-cell {
-  min-width: 58px;
-  background: #fff;
-  border-radius: 14px;
-  padding: 8px 4px;
-  box-shadow: 0 6px 14px rgba(100, 36, 62, 0.08);
+  min-width: 60px;
+  background: linear-gradient(180deg, #ffffff 0%, #fff7f3 100%);
+  border-radius: 16px;
+  padding: 10px 4px 8px;
+  border: 1px solid rgba(217, 76, 118, 0.14);
+  box-shadow: 0 8px 18px rgba(100, 36, 62, 0.08), inset 0 2px 0 rgba(242, 213, 155, 0.45);
 }
-.cd-cell span { display: block; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; line-height: 1.05; color: var(--rose-deep); }
-.cd-cell small { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--plum-muted); }
-.cd-sep { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; color: var(--gold); }
+.cd-cell span {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--rose-deep);
+  font-variant-numeric: tabular-nums;
+}
+.cd-cell small {
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--plum-muted);
+}
+.cd-sep { font-family: var(--font-serif); font-size: 1rem; color: var(--gold); opacity: 0.75; }
 .cd-celebrate {
-  padding: 10px 12px;
-  border-radius: 14px;
+  padding: 11px 14px;
+  border-radius: 16px;
   background: linear-gradient(135deg, #d94c76, #c9973e);
   color: #fff;
   font-weight: 700;
+  font-size: 0.96rem;
+  box-shadow: 0 8px 20px rgba(217, 76, 118, 0.28);
+}
+
+.btn-celebrate-hero {
+  background: linear-gradient(135deg, #fff6e6, #f1d394);
+  color: #5a380c;
+  border: 1.5px solid rgba(201, 151, 62, 0.5);
+  padding: 12px 30px;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 24px rgba(201, 151, 62, 0.24);
+}
+
+.hero-bottom-sprig {
+  margin-top: 22px;
+  font-size: 0.95rem;
+  color: rgba(201, 151, 62, 0.78);
+  letter-spacing: 4px;
 }
 
 /* Floral Divider */
